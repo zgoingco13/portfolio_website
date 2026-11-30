@@ -3,10 +3,10 @@ title: GearSmart
 tagline: "A data-powered gear advisor that tells first-time adventurers exactly what to pack, and why."
 slug: gearsmart
 year: 2026
-projectType: "AI + AR Product Design, Senior Capstone"
+projectType: "AI + AR product design · Senior capstone"
 duration: "Spring 2026"
 role:
-  - "Sole designer & builder: research, product design, schema design, AI-assisted engineering"
+  - "Sole designer and builder: research, product design, AI-assisted engineering"
 team:
   - "Solo"
 tools:
@@ -24,6 +24,18 @@ tags:
   - "UX Research"
   - "AR"
   - "E-commerce"
+bigIdea: "The experienced friend most beginners don't have. Tell GearSmart where you're going, and it builds a packing list for that exact trip, explains why each item matters, and finds the best price."
+platform: "Responsive web app. Works in any browser on a laptop or phone. The AR Fit Guide runs on any camera, but works best with a phone."
+useCases:
+  - "Plan what to pack for a first camping, hiking, backpacking or climbing trip"
+  - "See the real conditions at your destination before you go"
+  - "Buy only what you still need, at the best price"
+  - "Fit a backpack correctly with live coaching from your camera"
+links:
+  - label: "Try the live prototype"
+    href: "https://gear-smart.vercel.app/v5GS.html"
+  - label: "Try the AR Fit Guide"
+    href: "https://gearsmart-fit-guide-ar.vercel.app"
 coverImage: "/images/case-studies/gearsmart/case_study_images/hero_image.png"
 coverImageAlt: "GearSmart: Pack right. Get outside."
 hoverVideo: "/images/case-studies/gearsmart/case_study_videos/gearsmart-hover.mp4"
@@ -32,7 +44,6 @@ heroVariant: "devices-and-logo"
 heroLogo: "/images/case-studies/gearsmart/case_study_images/gearsmart-banner-light.png"
 heroLaptopLeft: "/images/case-studies/gearsmart/case_study_images/hero-laptop-list.png"
 heroPhone: "/images/case-studies/gearsmart/case_study_images/hero-phone-ar-loadlifters.png"
-heroLaptopRight: "/images/case-studies/gearsmart/case_study_images/hero-laptop-results.png"
 summary: "An AI-powered gear advisor that builds a trip-specific packing list for first-time outdoor adventurers. Every item is grounded in real conditions and comes with a reason and the best price."
 featured: true
 order: 1
@@ -40,330 +51,433 @@ order: 1
 
 <CaseStudyHeader />
 
-<Section title="The Problem">
+<Section title="How it works">
 
-**The trip that started it.** My first camping trip was Holcomb Valley in the summer of 2024. I relied on borrowed gear I didn't know how to use and underestimated the cold. By midnight my sleeping pad had completely deflated, and I woke up freezing with a headache. My friend Chris had made me a detailed packing list, and it still wasn't enough: a list tells you what to bring, not which items matter or how to use them.
+<div className="mx-auto my-6 w-full md:w-3/4">
+  <Video
+    src="/images/case-studies/gearsmart/case_study_videos/demo-overview.mp4"
+    title="This is GearSmart"
+    caption="Holcomb Valley, Big Bear: trip conditions up top, gear grouped by category, items checked off as you pack."
+    frame="laptop"
+    autoPlay
+    loop
+    muted
+    lightbox
+    figureClassName="my-0"
+  />
+</div>
+
+<Points>
+<Point title="1. Describe your trip">
+
+Input the details of your trip in three short steps.
+
+</Point>
+<Point title="2. View your generated packing list">
+
+Receive live weather, trip alerts, and product recommendations. Each item has an explanation for why you need it.
+
+</Point>
+<Point title="3. Buy smart">
+
+Select items to buy and be directed to the cheapest trusted retailer.
+
+</Point>
+</Points>
+
+</Section>
+
+<Section title="The problem">
+
+**Most lists tell you what to bring without telling you why.** On my first camping trip at Holcomb Valley, my friend Chris made me a detailed packing list. Although helpful, I felt overwhelmed and unsure of the purpose of many of these items. I ended up setting up my sleeping pad incorrectly, and by midnight I woke up freezing and feeling sick.
 
 <div className="my-6 grid gap-6 md:grid-cols-2 md:items-start">
   <ImageWithCaption
     src="/images/case-studies/gearsmart/case_study_images/problem-holcomb-camp.jpg"
-    caption="The morning after my first night at Holcomb Valley."
+    caption="Feeling sick, I stayed behind in my tent the morning after my first night at Holcomb Valley."
     wrapperClassName="aspect-[4/3]"
     objectFit="cover"
     lightbox
   />
   <ImageWithCaption
     src="/images/case-studies/gearsmart/case_study_images/problem-chris-list.jpg"
-    caption="Chris's packing list for the trip. Detailed, and still not enough."
+    caption="Chris's packing list was detailed, but overwhelming to a first-time camper."
     wrapperClassName="aspect-[4/3]"
     objectFit="cover"
     lightbox
   />
 </div>
 
-<div className="mt-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p className="mt-0"><strong>Then a pattern.</strong> Every time I got outside after that, an experienced friend filled the gap. Climbing friends at Red Rocks showed me what to bring, and the Ladies Climbing Coalition showed me how to belong outdoors. It took a couple of years to get my own pack right, and the beginner I was would have looked at that pile and stayed home.</p>
-    <p className="mt-4"><strong>Not everyone has that friend.</strong> Working at REI, I saw it from the other side: customers came to me confused and overwhelmed. Online, beginners say the same thing. A camper <a href="https://susanorlean.substack.com/p/the-perils-of-packing-unpacked/comments" target="_blank" rel="noopener noreferrer">can't imagine the weather</a> somewhere they've never been,<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-16" className="no-underline">16</a></sup> a shopper is <a href="https://wilderdispatch.substack.com/p/overrated-hiking-gear" target="_blank" rel="noopener noreferrer">overwhelmed by the sheer amount of gear</a> in an outdoor store,<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-17" className="no-underline">17</a></sup> and first-timers <a href="https://www.reddit.com/r/WildernessBackpacking/comments/11kjwon/first_timer_packing_listgear_advice/" target="_blank" rel="noopener noreferrer">ask strangers on Reddit</a> what to bring.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-18" className="no-underline">18</a></sup></p>
-  </div>
-  <ImageCarousel aspectClass="aspect-[4/3]" imageFit="contain" figureClassName="my-0">
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/problem-red-rocks.jpg"
-      caption="Climbing with friends at Red Rocks, Nevada."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/problem-lcc-meetup.jpg"
-      caption="A Ladies Climbing Coalition meetup."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/problem-gear-pile.jpg"
-      caption="What I bring on a climbing trip now. It took years to get here."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/problem-rei-floor.jpg"
-      caption="Working the floor at REI, where beginners came in confused and overwhelmed."
-    />
-  </ImageCarousel>
+<div className="my-8 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
+<div>
+
+**Not everyone has that friend.** Every time I got outside after that, an experienced friend filled the gap. Climbing friends at Red Rocks showed me what to bring, and the Ladies Climbing Coalition showed me how to belong outdoors. It took a couple of years to get my own pack right, and the beginner I was would have looked at that pile and stayed home.
+
+Working at REI, I saw it from the other side: customers came to me confused and overwhelmed. Online, beginners say the same thing. A camper <a href="https://susanorlean.substack.com/p/the-perils-of-packing-unpacked/comments" target="_blank" rel="noopener noreferrer">can't imagine the weather</a> somewhere they've never been,<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-16" className="no-underline">16</a></sup> a shopper is <a href="https://wilderdispatch.substack.com/p/overrated-hiking-gear" target="_blank" rel="noopener noreferrer">overwhelmed by the sheer amount of gear</a> in an outdoor store,<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-17" className="no-underline">17</a></sup> and first-timers <a href="https://www.reddit.com/r/WildernessBackpacking/comments/11kjwon/first_timer_packing_listgear_advice/" target="_blank" rel="noopener noreferrer">ask strangers on Reddit</a> what to bring.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-18" className="no-underline">18</a></sup>
+
 </div>
-
-**Why beginners show up underprepared.** Generic lists ignore the **real conditions** of where they're going. The **cost** of entry is intimidating and unranked. And there's endless gear content, but almost none **specific to their actual trip**. The result is overbuying, underbuying or giving up.
-
-</Section>
-
-<Section title="Research">
-
-<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p className="mt-0">Before designing anything, I researched three things: who is heading outdoors, what tools they already have, and what real beginners wish they had known.</p>
-    <p><strong>More beginners than ever.</strong> A record 183.2 million Americans got outside in 2025, 59% of everyone six and older, and the outdoors has added nearly 30 million participants since 2019. More than half of participants have less than ten years of experience, and casual participants drive most of the growth.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-1" className="no-underline">1</a>,<a href="#ref-4" className="no-underline">4</a></sup></p>
-    <p className="mt-4"><strong>And they think they're ready.</strong> At Rocky Mountain National Park, researchers surveyed 654 day hikers and trail runners in the summer of 2024. Nearly nine in ten rated themselves adequately prepared, but only 15.7% of day hikers met the study's definition of "wilderness prepared," and about a quarter didn't tell anyone where they were going.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-3" className="no-underline">3</a></sup></p>
-  </div>
-  <ImageWithCaption
-    src="/images/case-studies/gearsmart/case_study_images/research-outdoor-foundation-graph.jpg"
-    caption="Outdoor recreation participants, 2007 to 2024 (Outdoor Foundation and OIA, 2025 report). The 2026 report adds 2025: a record 183.2 million."
-    natural
-    lightbox
+<ImageCarousel aspectClass="aspect-[5/2]" imageFit="contain" figureClassName="my-0">
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/problem-quote-weather.png"
+    caption="A reader comment on Susan Orlean's Substack."
   />
-</div>
-
-**How people choose.** Twelve secondary sources on the outdoor market and decision-making shaped three rules for the product:
-
-- **Beginners buy cheap.** Most gear sold is mass-priced, and new participants don't start with premium gear.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-6" className="no-underline">6</a>,<a href="#ref-8" className="no-underline">8</a></sup> So GearSmart treats budget as an input and defaults to affordable picks.
-- **More options, worse choices.** Past a certain point, extra options lower satisfaction and raise regret,<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-9" className="no-underline">9</a>,<a href="#ref-13" className="no-underline">13</a></sup> and too many options on mobile leads people to give up.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-10" className="no-underline">10</a></sup> So GearSmart makes one confident list instead of a catalog.
-- **Gear is a belonging problem.** For women, cost, intimidation and gear itself all keep people out of a sport.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-14" className="no-underline">14</a></sup> So every item explains *why* in plain language, framed around safety and confidence.
-
-<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>Competitive analysis.</strong> The information a beginner needs already exists. It's just scattered: REI knows the gear, AllTrails knows the trail and the Weather Channel knows the forecast. I ran a SWOT analysis on eight tools a beginner might use to plan a first trip. None starts where a beginner starts: with a trip and no gear. The best personal help is still a human expert on the phone, and that doesn't scale.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-15" className="no-underline">15</a></sup></p>
-  </div>
-  <ImageWithCaption
-    src="/images/case-studies/gearsmart/case_study_images/problem-scattered.png"
-    caption="Gear, trail and weather each live in a different place. GearSmart pulls them together."
-    natural
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/problem-quote-gear-store.png"
+    caption="From Wilder Dispatch on Substack."
   />
-</div>
-
-<div className="my-6 overflow-x-auto rounded-xl bg-[#2C1810] text-[#F5E6D0]">
-  <table className="w-full min-w-[640px] border-collapse text-left font-sans text-sm">
-    <thead>
-      <tr className="bg-[#D4722A] text-xs uppercase tracking-widest text-[#2C1810]">
-        <th className="px-4 py-3 font-semibold">Tool</th>
-        <th className="px-4 py-3 font-semibold">Type</th>
-        <th className="px-4 py-3 font-semibold">What it does well</th>
-        <th className="px-4 py-3 font-semibold">The gap GearSmart fills</th>
-      </tr>
-    </thead>
-    <tbody className="align-top">
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">LighterPack</td><td className="px-4 py-3 text-[#F5E6D0]/70">List builder</td><td className="px-4 py-3">Simple, fast, free; loved by ultralight hikers</td><td className="px-4 py-3">Starts with your gear. Beginners have no gear yet, so GearSmart starts with the trip.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">PackStack</td><td className="px-4 py-3 text-[#F5E6D0]/70">List builder</td><td className="px-4 py-3">Organizes gear around specific trips</td><td className="px-4 py-3">Organizes a trip but doesn't tell you what belongs on the list.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">Hikt</td><td className="px-4 py-3 text-[#F5E6D0]/70">List builder</td><td className="px-4 py-3">Gear closet, packing lists, AI recommendations, community lists</td><td className="px-4 py-3">Its AI is generic. GearSmart's adapts to conditions and experience.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">OutPack</td><td className="px-4 py-3 text-[#F5E6D0]/70">List builder</td><td className="px-4 py-3">Adds trip journaling, waypoints and photos to lists</td><td className="px-4 py-3">Documents what you brought. GearSmart helps you decide what to bring.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">OutdoorGearLab</td><td className="px-4 py-3 text-[#F5E6D0]/70">Gear reviews</td><td className="px-4 py-3">Trusted, expert-tested reviews and comparisons</td><td className="px-4 py-3">Tells you which tent is best, not which tent your trip needs.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">Switchback Travel</td><td className="px-4 py-3 text-[#F5E6D0]/70">Gear reviews</td><td className="px-4 py-3">Strong editorial voice; a static backpacking checklist</td><td className="px-4 py-3">The same checklist for everyone. GearSmart's is built around you.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">FarOut</td><td className="px-4 py-3 text-[#F5E6D0]/70">Navigation</td><td className="px-4 py-3">The standard for thru-hike navigation, offline GPS</td><td className="px-4 py-3">Knows where you're going, says nothing about what to bring.</td></tr>
-      <tr className="border-t border-[#F5E6D0]/10"><td className="px-4 py-3 font-semibold text-[#FF8C42]">Moosejaw</td><td className="px-4 py-3 text-[#F5E6D0]/70">Retailer</td><td className="px-4 py-3">Approachable, funny brand voice; expert chat</td><td className="px-4 py-3">Sorts by category, not by trip. A tone reference more than a competitor.</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>Primary research with real beginners.</strong> I ran a session with the Ladies Climbing Coalition. Each climber drew a trip card and played an REI employee advising a beginner. Then we filled an affinity board asking "What do you wish you knew?" About thirty sticky notes clustered into three themes:</p>
-    <ul className="mt-4 list-disc space-y-3 pl-5">
-      <li><strong>Condition gaps.</strong> <em>"How cold it gets at night regardless of daytime temp. Pack layers!"</em> Lists must surface hidden, counterintuitive conditions, not just gear categories.</li>
-      <li><strong>Specificity gap.</strong> <em>"Not all crags have hike-able toprope anchors!"</em> A list has to be built around the exact trip (place, terrain, season, duration), not a generic archetype.</li>
-      <li><strong>Priority blindness.</strong> <em>"You don't need new + expensive gear!"</em> Cost came up three times. Beginners need a clear signal for what's essential and what can wait.</li>
-    </ul>
-    <p className="mt-4">Several notes were about skills, like warming up and how hard outdoor grades feel. A gear list can't teach those, so I kept them out of scope. Under "what would have helped," one climber wrote that she wished she'd had a knowledgeable, well-equipped, generous friend.</p>
-  </div>
-  <div className="grid grid-cols-2 gap-4">
-    <ImageWithCaption
-      src="/images/case-studies/gearsmart/case_study_images/research-lcc-session.jpg"
-      caption="The LCC meetup where I ran the session."
-      wrapperClassName="aspect-[3/4]"
-      objectFit="cover"
-      lightbox
-    />
-    <ImageWithCaption
-      src="/images/case-studies/gearsmart/case_study_images/research-affinity-board.jpg"
-      caption={'The affinity board: "What do you wish you knew?"'}
-      wrapperClassName="aspect-[3/4]"
-      objectFit="cover"
-      lightbox
-    />
-  </div>
-</div>
-
-<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <strong>A blind gear tasting.</strong> Borrowing from wine tasting, I hosted a dinner where a beginner and an experienced climber handled about ten pieces of gear with the brands, names and prices hidden. They guessed what each piece was for and what it cost, then I revealed it. The beginner priced a $35 belay device at $200. Nobody packed water or food for the practice trip ("I figured it was implied"), and the rope was left to "the experienced friend." The gap wasn't effort. It was knowing what each piece does and how the pieces work together: <em>"So the bag actually needs the pad to work?"</em>
-  </div>
-  <ImageWithCaption
-    src="/images/case-studies/gearsmart/case_study_images/research-gear-tasting.jpg"
-    caption="The gear tasting: blind first, then the reveal."
-    natural
-    lightbox
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/problem-quote-reddit.png"
+    caption="A first-timer asking for help on r/WildernessBackpacking (Reddit)."
   />
+</ImageCarousel>
 </div>
 
-**The finding I didn't expect.** Mid-semester I presented GearSmart to Rhys Newman, an industry reviewer from my program's Interaction Design Advisory Board. He told me "beginner/intermediate/expert is too vague." When I ran three personas through v3, each one would have rated themselves higher than their skill on the trip they were planning, the same gap the Rocky Mountain study found in real hikers.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-3" className="no-underline">3</a></sup> The real problem wasn't gear. It was **calibration**, so v4 asks a calibration question instead of trusting the self-rating.
+<KeyInsight title="Why beginners show up underprepared">
 
-**The reframe.** My first question, in March, was broad: how to present outdoor resources so people could prepare. Every round of research pointed at something narrower, the missing experienced friend.
-
-<KeyInsight label="How might we">
-
-*How might we digitally recreate the experienced friend who knows what's needed, so anyone can confidently pack and enjoy their time outdoors?*
-
-GearSmart is that friend, for the people who don't have one.
+- **Generic lists:** they ignore the real conditions of where you're going.
+- **Unranked cost:** gear is expensive, and nothing says what matters most.
+- **Too much content:** endless reviews, almost none about your actual trip.
 
 </KeyInsight>
 
 </Section>
 
-<Section title="What I Built">
+<Section title="Research">
 
-<div className="mx-auto my-6 w-full max-w-3xl">
-  <Video
-    src="/images/case-studies/gearsmart/case_study_videos/demo-landing-to-setup.mp4"
-    title="Setting up a trip"
-    caption="From the landing page to trip setup: five inputs shape the whole list."
-    frame="laptop"
-    autoPlay
-    loop
-    muted
+### Good news: more beginners are heading outdoors. Bad news: they're showing up underprepared.
+
+<div className="my-6 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
+<div>
+<Points cols={2}>
+<Point title="183.2M" stat>
+
+Americans got outside in 2025, a record. Over half have less than ten years of experience.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-1" className="no-underline">1</a>,<a href="#ref-4" className="no-underline">4</a></sup>
+
+</Point>
+<Point title="15.7%" stat>
+
+of Rocky Mountain day hikers were truly prepared. Nearly nine in ten thought they were.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-3" className="no-underline">3</a></sup>
+
+</Point>
+</Points>
+</div>
+<ImageWithCaption
+  src="/images/case-studies/gearsmart/case_study_images/research-outdoor-foundation-graph.jpg"
+  caption="Outdoor recreation participants, 2007 to 2024 (Outdoor Foundation and OIA)."
+  natural
+  lightbox
+/>
+</div>
+
+<KeyInsight title="What research has shown">
+
+- **Beginners buy cheap.** So budget is an input, and picks default to affordable.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-6" className="no-underline">6</a>,<a href="#ref-8" className="no-underline">8</a></sup>
+- **More options lead to worse choices.** So GearSmart gives one confident list, not a catalog.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-9" className="no-underline">9</a>,<a href="#ref-10" className="no-underline">10</a></sup>
+- **Gear is a belonging problem.** So every item explains why, in plain language.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-14" className="no-underline">14</a></sup>
+
+</KeyInsight>
+
+### The information exists. It's scattered.
+
+REI knows the gear, AllTrails knows the trail, the Weather Channel knows the forecast. I compared eight tools. None starts where a beginner starts: with a trip and no gear.<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-15" className="no-underline">15</a></sup>
+
+<div className="cs-table-wrap">
+  <table className="cs-table">
+    <thead>
+      <tr>
+        <th scope="col">Tool</th>
+        <th scope="col">Type</th>
+        <th scope="col">What it does well</th>
+        <th scope="col" className="cs-table-gap">The gap GearSmart fills</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">LighterPack</th><td className="cs-table-type">List builder</td><td>Simple, fast, free; loved by ultralight hikers</td><td className="cs-table-gap">Starts with your gear. Beginners have no gear yet, so GearSmart starts with the trip.</td></tr>
+      <tr><th scope="row">PackStack</th><td className="cs-table-type">List builder</td><td>Organizes gear around specific trips</td><td className="cs-table-gap">Organizes a trip but doesn't tell you what belongs on the list.</td></tr>
+      <tr><th scope="row">Hikt</th><td className="cs-table-type">List builder</td><td>Gear closet, packing lists, AI recommendations, community lists</td><td className="cs-table-gap">Its AI is generic. GearSmart's adapts to conditions and experience.</td></tr>
+      <tr><th scope="row">OutPack</th><td className="cs-table-type">List builder</td><td>Adds trip journaling, waypoints and photos to lists</td><td className="cs-table-gap">Documents what you brought. GearSmart helps you decide what to bring.</td></tr>
+      <tr><th scope="row">OutdoorGearLab</th><td className="cs-table-type">Gear reviews</td><td>Trusted, expert-tested reviews and comparisons</td><td className="cs-table-gap">Tells you which tent is best, not which tent your trip needs.</td></tr>
+      <tr><th scope="row">Switchback Travel</th><td className="cs-table-type">Gear reviews</td><td>Strong editorial voice; a static backpacking checklist</td><td className="cs-table-gap">The same checklist for everyone. GearSmart's is built around you.</td></tr>
+      <tr><th scope="row">FarOut</th><td className="cs-table-type">Navigation</td><td>The standard for thru-hike navigation, offline GPS</td><td className="cs-table-gap">Knows where you're going, says nothing about what to bring.</td></tr>
+      <tr><th scope="row">Moosejaw</th><td className="cs-table-type">Retailer</td><td>Approachable, funny brand voice; expert chat</td><td className="cs-table-gap">Sorts by category, not by trip. A tone reference more than a competitor.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+### What real beginners wished they knew
+
+I ran a session with the Ladies Climbing Coalition. Climbers role-played an REI employee advising a beginner, then filled an affinity board. About thirty notes clustered into three themes:
+
+<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
+<Points cols={1}>
+<Point title="Hidden conditions">
+
+*"How cold it gets at night regardless of daytime temp. Pack layers!"*
+
+</Point>
+<Point title="The exact trip">
+
+*"Not all crags have hike-able toprope anchors!"*
+
+</Point>
+<Point title="What actually matters">
+
+*"You don't need new + expensive gear!"* Cost came up three times.
+
+</Point>
+</Points>
+<div className="grid grid-cols-2 gap-4">
+  <ImageWithCaption
+    src="/images/case-studies/gearsmart/case_study_images/research-lcc-session.jpg"
+    caption="The LCC meetup where I ran the session."
+    wrapperClassName="aspect-[3/4]"
+    objectFit="cover"
     lightbox
-    figureClassName="my-0"
+  />
+  <ImageWithCaption
+    src="/images/case-studies/gearsmart/case_study_images/research-affinity-board.jpg"
+    caption={'The affinity board: "What do you wish you knew?"'}
+    wrapperClassName="aspect-[3/4]"
+    objectFit="cover"
+    lightbox
   />
 </div>
-
-<div className="my-10 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>Setup, one question at a time.</strong> GearSmart asks for the trip in three short steps instead of one long form. First the activity (backpacking, day hike, climbing or camping), then where and when you're going, then your experience level, group size and budget. Each step narrows the context before any gear appears, so nobody faces a wall of fields on a phone.</p>
-    <p className="mt-4">Destination search uses <strong>Google Maps Places</strong>, so a vague name like "Holcomb Valley" becomes exact coordinates that the weather lookups depend on.</p>
-  </div>
-  <ImageCarousel frame="laptop" imageFit="contain" steps captionClassName="text-base text-foreground" figureClassName="my-0">
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/form_p1.png"
-      label="Activity"
-      caption="Step 1: select your outdoor activity."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/form_p2.png"
-      label="Trip details"
-      caption="Step 2: enter where and when you're going."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/form_p3.png"
-      label="Experience"
-      caption="Step 3: tell it about your experience, group and budget."
-    />
-  </ImageCarousel>
 </div>
 
-<div className="my-10 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>A list built for that trip.</strong> The results page opens with the conditions you'll actually face, then the packing list.</p>
-    <ul className="mt-4 list-disc space-y-2 pl-5">
-      <li><strong>Live weather</strong> from <strong>OpenWeather</strong>: what it's like at the destination right now, with the source and time on every reading.</li>
-      <li><strong>Trip-date weather</strong> from <strong>Open-Meteo</strong>: the forecast for your dates if the trip is within 16 days, or the typical weather for that month, averaged over past years, if it's further out.</li>
-      <li><strong>Trip notes and alerts</strong> such as elevation, terrain, UV and how cold it gets at night.</li>
-      <li><strong>The packing list</strong>, generated by <strong>Claude (Sonnet 4.5)</strong> through the schema I designed: categories, a priority for every item, a plain-language reason and a top pick. Items check off as you pack, with a progress bar.</li>
-    </ul>
-  </div>
-  <ImageCarousel frame="laptop" figureClassName="my-0">
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/detail_2_live-conditions.png"
-      caption="Live weather, alerts and trip notes such as elevation, terrain and UV."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/detail_1_checklist.png"
-      caption="A complete checklist, every item categorized and labeled."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/item_dropdown.png"
-      caption="Tap any item to see why you need it, plus a few product options."
-    />
-  </ImageCarousel>
+<div className="my-10 grid gap-8 md:grid-cols-[3fr_2fr] md:items-center">
+<div>
+
+### A blind gear tasting
+
+A beginner and an experienced climber handled ten pieces of gear with brands and prices hidden. The beginner priced a $35 belay device at $200. To my surprise, people forgot to add water to their packing list. The gap between the two was knowing how the pieces of gear work together.
+
+<QuoteCard compact name="Gear tasting guest" role="Blind gear tasting">
+So the bag actually needs the pad to work?
+</QuoteCard>
+
+</div>
+<ImageWithCaption
+  src="/images/case-studies/gearsmart/case_study_images/research-gear-tasting.jpg"
+  caption="The gear tasting: blind first, then the reveal."
+  natural
+  lightbox
+/>
 </div>
 
-<div className="my-10 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>Buy from the best retailer, not one store.</strong> Items you still need collect in a "What I still need to buy" panel with an estimated total. Tap Buy and GearSmart searches <strong>Google Shopping through SerpAPI</strong> for that product, picks the best price among trusted outdoor retailers and sends you straight to it. If the search fails, it falls back to an REI search so the button never dead-ends.</p>
-    <p className="mt-4"><strong>Scope: the purchase decision, not the checkout.</strong> The e-commerce side of GearSmart covers everything up to the cart: what to buy, why it fits the trip, what it costs and where it’s cheapest. Payment and shipping stay with the retailer, where a first-timer already trusts the checkout.</p>
-  </div>
-  <Video
-    src="/images/case-studies/gearsmart/case_study_videos/demo-purchase-flow-v2.mp4"
-    caption="Tap Buy and GearSmart routes you to the best trusted retailer. Here, REI."
-    frame="laptop"
-    autoPlay
-    loop
-    muted
-    lightbox
-    figureClassName="my-0"
+### The finding I didn't expect
+
+An industry reviewer, Rhys Newman, told me "beginner/intermediate/expert is too vague." His advice aligned with the same gap the Rocky Mountain study found:<sup className="ml-0.5 font-sans text-[0.7em]"><a href="#ref-3" className="no-underline">3</a></sup> each persona would rate themselves above their skill level. Therefore the problem wasn't the gear itself, but the lack of **calibration**: matching the gear to the user's skill level.
+
+With all this feedback, research and experimenting, I came to this question:
+
+<KeyInsight title="My design question">
+
+*How might we digitally recreate the experienced friend who knows what's needed, so anyone can confidently pack and enjoy their time outdoors?*
+
+</KeyInsight>
+
+</Section>
+
+<Section title="What I built">
+
+<div className="my-8 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
+<div>
+
+### Setup, one question at a time
+
+Activity first, then trip details. In the last step, GearSmart asks about your experience, including your budget. Each step narrows the context before any gear appears. In addition, APIs turn your destination into exact coordinates for the weather during the dates of your trip.
+
+</div>
+<ImageCarousel frame="laptop" imageFit="contain" steps captionClassName="text-base text-foreground" figureClassName="my-0">
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/form_p1.png"
+    label="Activity"
+    caption="Step 1: pick your activity."
   />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/form_p2.png"
+    label="Trip details"
+    caption="Step 2: where and when."
+  />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/form_p3.png"
+    label="Experience"
+    caption="Step 3: experience, group and budget."
+  />
+</ImageCarousel>
+</div>
+
+<div className="my-8 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
+<div>
+
+### A list built for that trip
+
+- **Live weather** (OpenWeather), with the source and time shown
+- **Trip-date forecast** (Open-Meteo), or typical weather for that month
+- **Alerts** for elevation, terrain, UV and night cold
+- **The list** (Claude), with a priority, a reason and a top pick for every item
+
+</div>
+<ImageCarousel frame="laptop" figureClassName="my-0">
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/detail_2_live-conditions.png"
+    caption="Live weather, alerts and trip notes."
+  />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/detail_1_checklist.png"
+    caption="The checklist, every item categorized and labeled."
+  />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/item_dropdown.png"
+    caption="Tap an item to see why you need it and a few options."
+  />
+</ImageCarousel>
+</div>
+
+<div className="my-8 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
+<div>
+
+### Buy from the best retailer, not one store
+
+Tap Buy and GearSmart searches Google Shopping for the best price among trusted outdoor retailers. Checkout stays with the retailer, where a first-timer already trusts it.
+
+</div>
+<Video
+  src="/images/case-studies/gearsmart/case_study_videos/demo-purchase-flow-v2.mp4"
+  caption="Tap Buy and GearSmart routes you to the best trusted retailer. Here, REI."
+  frame="laptop"
+  autoPlay
+  loop
+  muted
+  lightbox
+  figureClassName="my-0"
+/>
 </div>
 
 </Section>
 
-<Section title="The Pack List">
+<Section title="Designing the pack list">
 
 <div className="my-6 grid gap-8 md:grid-cols-[2fr_3fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p className="mt-0"><strong>The first concept.</strong> Before writing any code, I prototyped the flow in Magic Patterns: pick an activity, review a trip summary with expected conditions, then get a checklist grouped by category. That flow survived every version.</p>
-  </div>
-  <ImageCarousel aspectClass="aspect-[16/9]" imageFit="contain" figureClassName="my-0">
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/process-mp-activity.jpg"
-      caption="March: choose an activity."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/process-mp-summary.jpg"
-      caption="Review the trip and its expected conditions."
-    />
-    <CarouselSlide
-      src="/images/case-studies/gearsmart/case_study_images/process-mp-gearlist.jpg"
-      caption="Get a checklist grouped by category."
-    />
-  </ImageCarousel>
+<div>
+
+### First concept
+
+Before writing code, I prototyped the flow in Magic Patterns: activity, trip summary, checklist by category. That flow survived every version.
+
+</div>
+<ImageCarousel aspectClass="aspect-[16/9]" imageFit="contain" figureClassName="my-0">
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/process-mp-activity.jpg"
+    caption="March: choose an activity."
+  />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/process-mp-summary.jpg"
+    caption="Review the trip and its conditions."
+  />
+  <CarouselSlide
+    src="/images/case-studies/gearsmart/case_study_images/process-mp-gearlist.jpg"
+    caption="Get a checklist grouped by category."
+  />
+</ImageCarousel>
 </div>
 
-**Design moves.**
+### Design moves
 
-- **A schema, not a prompt.** I designed the structure the AI has to fill: 4 to 6 categories of 3 to 6 items, each with an Essential, Recommended or Optional priority, a reason scaled to how much the choice matters, and one top pick with a one-line why. The caps keep the list short enough to act on.
-- **One question at a time.** Setup asks for the activity, then the trip, then experience, so each step narrows the context before any gear appears.
-- **Detail on tap.** The list shows each item's name and priority first. The reason and product options open only when you tap, so the list stays short on a phone.
+<Points>
+<Point title="A schema, not a prompt">
+
+4 to 6 categories, 3 to 6 items each, a priority and a reason for every item. The caps keep the list short enough to act on.
+
+</Point>
+<Point title="One question at a time">
+
+Each setup step narrows the context before any gear appears.
+
+</Point>
+<Point title="Detail on tap">
+
+Name and priority first. The reason and products open on tap, so the list stays short on a phone.
+
+</Point>
+</Points>
 
 <ImageWithCaption
   src="/images/case-studies/gearsmart/case_study_images/process-v3-annotated.jpg"
-  caption="V3, annotated for my faculty review: categories, a progress bar, a reason and a suggested product for every item, and a running list of what's left to buy."
+  caption="V3, annotated for my faculty review."
   natural
   lightbox
 />
 
-**Four versions.** V1 proved the idea: a trip in, a list out. V2 put Essential and Recommended badges on every item and added a progress bar. V3 redesigned each item to open into "why this item" and added a running shopping total. V4 added the calibration question, group and solo trips, and weather-source citations. Under the hood, I moved the API keys server-side and switched to structured tool use, so the list doesn't break on bad data.
+### Four versions
 
-**The pivot that defines it.** I applied to REI's affiliate program; they rejected it. So I rebuilt the entire purchase layer to be **retailer-agnostic**, searching trusted retailers and routing to whoever's cheapest.
+<Points cols={4} flow>
+<Point title="V1">
 
-<div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-center">
-  <div className="font-serif text-base leading-relaxed text-foreground">
-    <p><strong>What I removed.</strong> The strongest decisions were walk-backs: designed, tested, and pulled because simpler served the user better:</p>
-    <ul className="mt-4 list-disc space-y-2 pl-5">
-      <li><strong>Per-person pricing.</strong> Built it, tested it, removed it. Splitting cost across people obscured the per-item decision the user actually needed to make.</li>
-      <li><strong>Hover tooltips.</strong> Designed for desktop power users, but the real flow was mobile and one-handed. Tooltips became a tap target nobody wanted.</li>
-      <li><strong>Solo-mode toggle.</strong> Solved a problem most users didn't have, at the cost of an extra decision every user <em>did</em> have to make.</li>
-    </ul>
+Proved the idea: a trip in, a list out.
+
+</Point>
+<Point title="V2">
+
+Essential and Recommended badges, a progress bar.
+
+</Point>
+<Point title="V3">
+
+"Why this item" on every item, a running shopping total.
+
+</Point>
+<Point title="V4">
+
+The calibration question, group trips, weather sources.
+
+</Point>
+</Points>
+
+**The pivot.** After an unsuccessful application to REI's affiliate program, I decided to rebuild the purchase layer to be **retailer-agnostic**, so it searches trusted retailers and routes you to the cheapest.
+
+<div className="my-8 grid gap-8 md:grid-cols-[3fr_2fr] md:items-center">
+<div>
+
+### What I removed
+
+- **Per-person pricing.** It hid the per-item decision people actually make.
+- **Hover tooltips.** The real use was on a phone, one-handed.
+- **A solo-mode toggle.** It added a decision for everyone to help a few.
+
+</div>
+<div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
+  <div>
+    <p className="mb-2 text-center font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">Before</p>
+    <ImageWithCaption
+      src="/images/case-studies/gearsmart/case_study_images/process-per-person-pricing.jpg"
+      caption={'Per-person pricing: "$180 × 2 people."'}
+      natural
+      lightbox
+    />
   </div>
-  <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-3">
-    <div>
-      <p className="mb-2 text-center font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">Before</p>
-      <ImageWithCaption
-        src="/images/case-studies/gearsmart/case_study_images/process-per-person-pricing.jpg"
-        caption={'Per-person pricing: "$180 × 2 people."'}
-        natural
-        lightbox
-      />
-    </div>
-    <span aria-hidden="true" className="self-center font-sans text-3xl font-bold text-[#D4722A]">→</span>
-    <div>
-      <p className="mb-2 text-center font-sans text-xs font-semibold uppercase tracking-widest text-[#D4722A]">Now</p>
-      <ImageWithCaption
-        src="/images/case-studies/gearsmart/case_study_images/process-pricing-now.jpg"
-        caption="One price per item."
-        natural
-        lightbox
-      />
-    </div>
+  <span aria-hidden="true" className="self-center font-sans text-3xl font-bold text-[#D4722A]">→</span>
+  <div>
+    <p className="mb-2 text-center font-sans text-xs font-semibold uppercase tracking-widest text-[#D4722A]">Now</p>
+    <ImageWithCaption
+      src="/images/case-studies/gearsmart/case_study_images/process-pricing-now-aligned.jpg"
+      caption="One price per item."
+      natural
+      lightbox
+    />
   </div>
+</div>
 </div>
 
 </Section>
 
 <Section title="The AR Fit Guide">
 
-**Designing in AR.** Fit is the other half of being prepared: the right pack, worn wrong, still hurts. The first time I tested the AR Fit Guide on a real pack, I learned an overlay can show you the target but can't confirm you've hit it, so v2 tracks the body, not the gear. It reads 17 body keypoints live in the browser, coaches you through five fitting steps, then confirms the fit and remembers your torso size for next time. The physical test taught me what the screen couldn't.
+**Even the right pack, worn wrong, will still cause problems.** I designed a separate tool, the AR Fit Guide, that tracks the user's body to make sure their pack is worn correctly. Using 17 body points and five instructions, the AR Fit Guide confirms the fit and saves your torso size.
 
-<div className="my-6 flex flex-col items-center gap-10 md:flex-row md:items-start md:justify-center md:gap-24">
-<div className="w-full max-w-[400px]">
+<div className="ar-pair">
+<div className="ar-pair-video">
   <Video
     src="/images/case-studies/gearsmart/case_study_videos/demo-ar-fit-guide.mp4"
     caption="The AR Fit Guide, start to finish."
@@ -376,7 +490,7 @@ GearSmart is that friend, for the people who don't have one.
     figureClassName="my-0"
   />
 </div>
-<div className="w-full max-w-[544px]">
+<div className="ar-pair-steps">
   <ImageCarousel aspectClass="aspect-[9/16]" steps stepsPosition="side" captionClassName="text-base text-foreground" figureClassName="my-0">
     <CarouselSlide
       src="/images/case-studies/gearsmart/case_study_images/v2-01-torso.jpg"
@@ -406,7 +520,7 @@ GearSmart is that friend, for the people who don't have one.
     <CarouselSlide
       src="/images/case-studies/gearsmart/case_study_images/v2-06-fitted.jpg"
       label="Fitted"
-      caption="Fitted and confirmed. Your torso size is saved for next time."
+      caption="Fitted and confirmed. Your torso size is saved."
     />
   </ImageCarousel>
 </div>
@@ -416,44 +530,41 @@ GearSmart is that friend, for the people who don't have one.
 
 <Section title="Validation">
 
+GearSmart was tested with outdoor hobbyists of different experience levels (climbers, campers and hikers). It was also reviewed by a panel of working designers and shown at a public exhibit, where visitors compared their own packing knowledge with a list generated by GearSmart. Many people enjoyed the product, and most said it's a tool they would actually use for their adventures, since packing can be stressful and overwhelming.
+
 <div className="my-6 grid gap-8 md:grid-cols-[3fr_2fr] md:items-start">
-  <div className="flex flex-col gap-6">
-    <div className="font-serif text-base leading-relaxed text-foreground">
-      Tested with beginner climbers from the Ladies Climbing Coalition and five to six remote testers recruited through friends and family, reviewed by a panel of working designers (including a senior product designer at Patagonia and a designer on Adobe's design-system team), and exhibited publicly through a four-table experience where visitors compared their own packing guess against a researched list. It made the gap between guessing and knowing physical.
-    </div>
-    <ImageCarousel aspectClass="aspect-[4/3]" figureClassName="my-0">
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/detail_4_exhibition.jpeg"
-        caption="The exhibit: visitors compared their own packing guess against a researched list."
-      />
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/validation-exhibit-laptop.jpg"
-        caption="Visitors trying GearSmart at the exhibit’s laptop station."
-      />
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/detail_5_guiding-visitors.jpeg"
-        caption="Guiding visitors through the gap between guessing and knowing."
-      />
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/validation-forgot-board.jpg"
-        caption="The “What did you forget?” board, where visitors added what they’d left behind on past trips."
-      />
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/detail_6_community.jpeg"
-        caption="Visitors comparing their packing picks at the gear tables."
-      />
-      <CarouselSlide
-        src="/images/case-studies/gearsmart/case_study_images/validation-cafe-test.jpg"
-        caption="A tester trying GearSmart on their phone at a café."
-      />
-    </ImageCarousel>
-  </div>
-  <div className="flex flex-col justify-center gap-10 md:self-stretch">
-    <QuoteCard compact name="Sam Anvari" role="Advisor">
-      It's genius that you started pulling the API from weather and from the vendors to bring everything into one shop.
-    </QuoteCard>
+  <ImageCarousel aspectClass="aspect-[4/3]" figureClassName="my-0">
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/detail_4_exhibition.jpeg"
+      caption="The exhibit: your packing guess vs. a researched list."
+    />
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/validation-exhibit-laptop.jpg"
+      caption="Visitors trying GearSmart at the laptop station."
+    />
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/detail_5_guiding-visitors.jpeg"
+      caption="Guiding visitors through the gap between guessing and knowing."
+    />
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/validation-forgot-board.jpg"
+      caption="The “What did you forget?” board."
+    />
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/detail_6_community.jpeg"
+      caption="Visitors comparing packing picks at the gear tables."
+    />
+    <CarouselSlide
+      src="/images/case-studies/gearsmart/case_study_images/validation-cafe-test.jpg"
+      caption="A tester trying GearSmart on their phone at a café."
+    />
+  </ImageCarousel>
+  <div className="flex flex-col justify-center gap-6 md:self-stretch">
     <QuoteCard compact name="Elísabet Elfa" role="Senior Product Designer, Patagonia">
       You're on to something. I haven't seen anything out there that is similar.
+    </QuoteCard>
+    <QuoteCard compact name="Sam Anvari" role="Advisor">
+      It's genius that you started pulling the API from weather and from the vendors to bring everything into one shop.
     </QuoteCard>
   </div>
 </div>
@@ -463,49 +574,70 @@ GearSmart is that friend, for the people who don't have one.
 <Section title="Reflection">
 
 <div className="my-6 grid gap-10 md:grid-cols-[3fr_2fr] md:items-start">
-  <div className="flex flex-col font-serif text-base leading-relaxed text-foreground">
-    <p><strong>It started with a bad night.</strong> On my first camping trip, at Holcomb Valley, my sleeping pad deflated by midnight and I woke up freezing. Chris's detailed packing list still wasn't enough: a list tells you what to bring, not why you need it or how to use it. That gap became the project.</p>
-    <p><strong>The real problem wasn't gear.</strong> Beginners don't lack information; they lack information built for their trip. And people over-rate their own skill on exactly the trip where it matters most. I set out to build a gear list generator and ended up designing around how people judge themselves.</p>
-    <p><strong>What I designed, and what AI built.</strong> AI let me build and test in days instead of weeks: Claude Code wrote most of the code from my specs, and Claude writes each list. The decisions were mine:</p>
-    <ul className="list-disc space-y-2 pl-5">
-      <li><strong>The research:</strong> my first trip, the REI floor, the LCC session, the gear tasting and the competitive analysis.</li>
-      <li><strong>The design:</strong> the flow, the interface and the schema that shapes every list.</li>
-      <li><strong>The judgment calls:</strong> the retailer-agnostic rebuild, the calibration question, moving keys server-side and cutting three features I'd already built.</li>
-      <li><strong>The testing:</strong> real beginners, the four-table exhibit, and treating every AI output as a draft to check.</li>
-    </ul>
-    <p><strong>The lesson I'll keep.</strong> A source line I added to the weather banner exposed that live weather had been silently broken for days, and Claude had filled the gap with plausible seasonal advice. A working-looking app isn't a working app. Showing your sources is a form of testing.</p>
-    <p><strong>What the panel taught me.</strong> Put the product first, cut the visual noise and make my judgment visible. In the AI era, "I built it" isn't enough.</p>
-    <p>The tool is the artifact. The judgment is the design.</p>
-  </div>
-  <div className="md:sticky md:top-24">
-    <YouTube
-      id="vT4_M0YOtNg"
-      title="GearSmart final capstone presentation"
-      caption="My final presentation to the SMC Interaction Design capstone panel, June 2026."
-      start={16918}
-      end={18290}
-      figureClassName="my-0"
-    />
-    <p className="mt-3 text-center font-sans text-sm"><a href="https://www.youtube.com/watch?v=vT4_M0YOtNg&t=16918s" target="_blank" rel="noopener noreferrer">Watch my segment on YouTube (4:41:58 to 5:04:50)</a></p>
-  </div>
+<div>
+
+<Points cols={1}>
+<Point title="The real problem wasn't gear">
+
+People over-rate their skill on exactly the trip where it matters. I set out to build a list generator and ended up designing around how people judge themselves.
+
+</Point>
+<Point title="AI built it. The decisions were mine.">
+
+Claude Code wrote most of the code from my specs, and Claude writes each list. The research, the flow, the schema, the retailer pivot, the calibration question and the three cuts were my calls.
+
+</Point>
+<Point title="Show your sources">
+
+A source line I added to the weather banner exposed that live weather had been broken for days, and the AI had filled the gap with plausible advice.
+
+</Point>
+</Points>
+
+<ImageWithCaption
+  src="/images/case-studies/gearsmart/case_study_images/reflection-weather-source.jpg"
+  caption="The source line that caught it: “via OpenWeather · updated 6:28 AM.”"
+  natural
+  lightbox
+/>
+
+</div>
+<div className="md:sticky md:top-24">
+  <YouTube
+    id="vT4_M0YOtNg"
+    title="GearSmart final capstone presentation"
+    caption="My final presentation to the SMC Interaction Design capstone panel, June 2026."
+    start={16918}
+    end={18290}
+    figureClassName="my-0"
+  />
+  <p className="mt-3 text-center font-sans text-sm"><a href="https://www.youtube.com/watch?v=vT4_M0YOtNg&t=16918s" target="_blank" rel="noopener noreferrer">Watch my segment on YouTube (4:41:58 to 5:04:50)</a></p>
+</div>
 </div>
 
 </Section>
 
 <Section title="What's next">
 
-Elísabet Elfa, a senior product designer at Patagonia, reviewed GearSmart on my capstone panel and gave me three ideas I want to build next.
+Three ideas from industry designers:
 
-- **Pack weight.** Show a running total as you check items off. Weight decides what kind of pack you need, from a light shoulder-carry to a full hip-belt pack with load lifters.
-- **A post-trip check-in.** After the trip, mark what you actually used. The next list for a similar trip gets smarter, and so do you.
-- **Lending.** A Worn Wear-style option to borrow gear from people nearby, so a first trip doesn't start with a big bill.
+<Points>
+<Point title="Pack weight">
 
-</Section>
+A running total as you check items off. Weight decides what kind of pack you need.
 
-<Section title="Links">
+</Point>
+<Point title="Post-trip check-in">
 
-- [Try the live prototype](https://gear-smart.vercel.app/v5GS.html)
-- [See the AR Fit Guide](https://gearsmart-fit-guide-ar.vercel.app)
+Mark what you actually used, so the next list gets smarter.
+
+</Point>
+<Point title="Lending">
+
+Borrow gear from people nearby, so a first trip doesn't start with a big bill.
+
+</Point>
+</Points>
 
 </Section>
 

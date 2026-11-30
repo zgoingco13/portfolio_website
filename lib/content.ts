@@ -35,6 +35,14 @@ export interface CaseStudyFrontmatter {
   heroPhoneAlt?: string
   heroLaptopLeft?: string
   heroLaptopRight?: string
+  /** The solution in one or two sentences, shown first under the title. */
+  bigIdea?: string
+  /** What kind of product it is and where it runs, e.g. "Responsive web app · laptop or phone browser". */
+  platform?: string
+  /** Two or three short "Use it to…" lines. */
+  useCases?: string[]
+  /** Prototype / live links, shown as buttons at the top. The first one is the primary button. */
+  links?: { label: string; href: string }[]
 }
 
 function getSlugs(collection: string): string[] {

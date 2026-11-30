@@ -17,6 +17,7 @@ import { Video } from './Video'
 import { PhoneVideo } from './PhoneVideo'
 import { YouTube } from './YouTube'
 import { ConceptPoster } from './ConceptPoster'
+import { Points, Point } from './Points'
 
 export {
   Section,
@@ -36,6 +37,8 @@ export {
   PhoneVideo,
   YouTube,
   ConceptPoster,
+  Points,
+  Point,
 }
 
 /** Base component map — CaseStudyHeader requires frontmatter to be bound via getMdxComponents. */
@@ -64,6 +67,8 @@ const baseComponents = {
   PhoneVideo,
   YouTube,
   ConceptPoster,
+  Points,
+  Point,
 }
 
 /**

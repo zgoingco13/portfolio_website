@@ -242,9 +242,9 @@ Layered mountain ridge polygons in fading green opacity (10% / 18% / 32%). Used 
 
 ### Topo + ridge watermark (global)
 
-The brand's wallpaper. Topo contour lines float above ghost ridges anchored to the bottom of the viewport — creates the feeling of "looking out across a valley." Lives in the root layout as a `position: fixed` element behind all content (z-index: -1, opacity: 0.13). Every page on the site inherits it automatically — homepage, case studies, academic projects, about, contact, all future routes.
+The brand's wallpaper. Topo contour lines float above ghost ridges anchored to the bottom of the viewport — creates the feeling of "looking out across a valley." Lives in the root layout as a `position: fixed` element behind all content (z-index: -1, opacity: 0.08). Every page on the site inherits it automatically — homepage, case studies, academic projects, about, contact, all future routes.
 
-Why fixed positioning: the watermark stays visible as the user scrolls, so long pages get the same atmospheric backdrop throughout. It acts as wallpaper, not a hero element. Cards, forest panels, rust panels, images, and the nature carousel all sit on top with opaque backgrounds, so the watermark naturally hides behind anything that needs to be loud — and shows through anywhere the canvas is plain Sand. The total opacity of 0.13 was chosen carefully: higher and it competes with content, lower and it disappears.
+Why fixed positioning: the watermark stays visible as the user scrolls, so long pages get the same atmospheric backdrop throughout. It acts as wallpaper, not a hero element. Cards, forest panels, rust panels, images, and the nature carousel all sit on top with opaque backgrounds, so the watermark naturally hides behind anything that needs to be loud — and shows through anywhere the canvas is plain Sand. The total opacity of 0.08 (lowered from 0.13 in Nov 2026) was chosen carefully: higher and it competes with content, lower and it disappears.
 
 ### Coordinate metadata
 

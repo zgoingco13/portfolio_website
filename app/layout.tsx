@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { TopoWatermark } from "@/components/TopoWatermark"
 import "./globals.css"
+import "./case-study.css"
 
 export const metadata: Metadata = {
   title: "Czarina 'Z' Goingco | UX Designer",

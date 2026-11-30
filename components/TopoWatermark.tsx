@@ -7,7 +7,7 @@ export function TopoWatermark() {
         inset: 0,
         zIndex: -1,
         pointerEvents: 'none',
-        opacity: 0.13,
+        opacity: 0.08,
       }}
     >
       <svg

@@ -18,23 +18,25 @@ function extractText(children: React.ReactNode): string {
   return ''
 }
 
+/*
+ * Quote: light Sand card with a Rust edge (chosen Nov 2026, "Option B").
+ * Quote in Bookmania Light Italic; name in Eurostile Bold Rust; role in gray. Styles live in app/case-study.css.
+ */
 export function QuoteCard({ name, role, image, children, compact = false }: QuoteCardProps) {
   return (
-    <div className={`quote-card flex flex-col rounded-xl bg-forest ${compact ? 'gap-3 p-4' : 'gap-4 p-6'}`}>
-      <blockquote className={`font-serif font-light italic text-sand ${compact ? 'text-base' : 'text-lg'}`}>
-        &ldquo;{extractText(children)}&rdquo;
-      </blockquote>
-      <div className="mt-auto flex items-center gap-3">
+    <figure className={`qc${compact ? ' qc--compact' : ''}`}>
+      <blockquote className="qc-text">&ldquo;{extractText(children)}&rdquo;</blockquote>
+      <figcaption className="qc-by">
         {image && (
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-sand/20">
-            <Image src={image} alt={name} fill className="object-cover" />
-          </div>
+          <span className="qc-avatar">
+            <Image src={image} alt={name} fill sizes="44px" className="object-cover" />
+          </span>
         )}
-        <div>
-          <p className="font-sans text-sm font-medium !text-honey">{name}</p>
-          <p className="font-sans text-xs !text-sand/60">{role}</p>
-        </div>
-      </div>
-    </div>
+        <span>
+          <span className="qc-name">{name}</span>
+          <span className="qc-role">{role}</span>
+        </span>
+      </figcaption>
+    </figure>
   )
 }

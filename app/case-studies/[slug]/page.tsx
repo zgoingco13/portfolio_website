@@ -48,9 +48,6 @@ const GEARSMART_IMAGE_CSS = `
 @property --gs-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 @keyframes gs-spin { to { --gs-angle: 360deg; } }
 [data-slug="gearsmart"] .img-spin { position: relative; }
-.mdx-content[data-slug="gearsmart"] p,
-.mdx-content[data-slug="gearsmart"] ul,
-.mdx-content[data-slug="gearsmart"] ol { max-width: none; }
 [data-slug="gearsmart"] .img-spin::before,
 [data-slug="gearsmart"] .img-spin::after {
   content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;

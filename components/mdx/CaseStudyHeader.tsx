@@ -1,8 +1,7 @@
 import type React from 'react'
 import Image from 'next/image'
-import { Video } from './Video'
+import { ArrowUpRight } from 'lucide-react'
 import type { CaseStudyFrontmatter } from '@/lib/content'
-import { CoordinateRow } from '@/components/CoordinateRow'
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string>
 
@@ -98,7 +97,7 @@ function DevicesAndLogoHero({
 }: {
   heroLaptopLeft: string
   heroPhone: string
-  heroLaptopRight: string
+  heroLaptopRight?: string
   heroLogo?: string
   title: string
 }) {
@@ -111,15 +110,26 @@ function DevicesAndLogoHero({
     <div className="cs-hero">
       {heroLogo && <HeroLogo src={heroLogo} alt={`${title} banner`} />}
 
-      {/* laptop · phone · laptop, filling the rest of the first screen */}
-      <div
-        className="cs-hero-media grid grid-cols-[5fr_2fr_5fr] items-center gap-2 md:gap-4 lg:-mx-[6%] lg:!w-[112%]"
-        style={{ '--hero-mobile-h': '34vw' } as CSSVars}
-      >
-        {cell(heroLaptopLeft, `${title} on a laptop`, '40vw', 'object-right')}
-        {cell(heroPhone, `${title} AR Fit Guide on a phone`, '20vw', 'object-center')}
-        {cell(heroLaptopRight, `${title} results on a laptop`, '40vw', 'object-left')}
-      </div>
+      {heroLaptopRight ? (
+        /* laptop · phone · laptop */
+        <div
+          className="cs-hero-media grid grid-cols-[5fr_2fr_5fr] items-center gap-2 md:gap-4"
+          style={{ '--hero-mobile-h': '34vw' } as CSSVars}
+        >
+          {cell(heroLaptopLeft, `${title} on a laptop`, '40vw', 'object-right')}
+          {cell(heroPhone, `${title} on a phone`, '20vw', 'object-center')}
+          {cell(heroLaptopRight, `${title} on a second laptop`, '40vw', 'object-left')}
+        </div>
+      ) : (
+        /* laptop + phone, as large as the first screen allows */
+        <div
+          className="cs-hero-media grid grid-cols-[3fr_1fr] items-center gap-3 md:gap-6"
+          style={{ '--hero-mobile-h': '52vw' } as CSSVars}
+        >
+          {cell(heroLaptopLeft, `${title} on a laptop`, '70vw', 'object-right')}
+          {cell(heroPhone, `${title} on a phone`, '25vw', 'object-left')}
+        </div>
+      )}
     </div>
   )
 }
@@ -134,6 +144,24 @@ function DefaultHero({ coverImage, title }: { coverImage: string; title: string 
   )
 }
 
+/** One label + value row in the Project details panel. */
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="cs-fact">
+      <dt>{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  )
+}
+
+/*
+ * Case study header, the same on every case study:
+ *   1. Hero: the product, large, filling the first screen
+ *   2. Eyebrow · title · tagline
+ *   3. At a glance: the big idea, platform, use cases and prototype links (left)
+ *      + Project details: role, team, timeline, tools, skills (right)
+ * Tools and skills only ever appear in the Project details panel.
+ */
 export function CaseStudyHeader({ frontmatter }: { frontmatter: CaseStudyFrontmatter }) {
   const {
     title,
@@ -156,101 +184,112 @@ export function CaseStudyHeader({ frontmatter }: { frontmatter: CaseStudyFrontma
     heroDevicesAlt,
     heroLaptopLeft,
     heroLaptopRight,
+    bigIdea,
+    platform,
+    useCases,
+    links,
   } = frontmatter
 
+  const timeline = duration && duration.includes(String(year)) ? duration : [duration, year].filter(Boolean).join(', ')
+
   return (
-    <header className="mb-16">
-      {heroVariant === 'product-and-logo' && heroDevices ? (
-        <LogoAndDevicesImageHero
-          heroLogo={heroLogo}
-          heroDevices={heroDevices}
-          heroDevicesAlt={heroDevicesAlt}
-          title={title}
-        />
-      ) : heroVariant === 'product-and-logo' && heroWatch && heroPhone ? (
-        <ProductAndLogoHero
-          heroWatch={heroWatch}
-          heroPhone={heroPhone}
-          heroLogo={heroLogo}
-          title={title}
-          heroWatchAlt={heroWatchAlt}
-          heroPhoneAlt={heroPhoneAlt}
-        />
-      ) : heroVariant === 'devices-and-logo' && heroLaptopLeft && heroPhone && heroLaptopRight ? (
-        <DevicesAndLogoHero
-          heroLaptopLeft={heroLaptopLeft}
-          heroPhone={heroPhone}
-          heroLaptopRight={heroLaptopRight}
-          heroLogo={heroLogo}
-          title={title}
-        />
-      ) : coverImage ? (
-        <DefaultHero coverImage={coverImage} title={title} />
-      ) : null}
-
-      <CoordinateRow text={[projectType, String(year), duration].filter(Boolean).join(' · ')} />
-      <h1 className="mt-3 font-display leading-none text-foreground" style={{ fontSize: "var(--text-hero-xl)" }}>{title}</h1>
-      <p className="mt-4 max-w-3xl font-serif font-light italic text-muted-foreground" style={{ fontSize: "var(--text-subhead)" }}>{tagline}</p>
-
-      <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {[
-          { label: 'Year', value: String(year) },
-          { label: 'Duration', value: duration },
-          { label: 'Role', value: role?.join(' · ') },
-          { label: 'Team', value: team?.join(', ') },
-        ].map(({ label, value }) => (
-          <div key={label} className="rounded-xl border border-border bg-card p-4">
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[2px] text-honey">
-              {label}
-            </p>
-            <p className="mt-1 font-sans text-sm leading-snug text-foreground">{value}</p>
-          </div>
-        ))}
+    <header className="mb-4">
+      <div className="cs-hero-wrap">
+        {heroVariant === 'product-and-logo' && heroDevices ? (
+          <LogoAndDevicesImageHero
+            heroLogo={heroLogo}
+            heroDevices={heroDevices}
+            heroDevicesAlt={heroDevicesAlt}
+            title={title}
+          />
+        ) : heroVariant === 'product-and-logo' && heroWatch && heroPhone ? (
+          <ProductAndLogoHero
+            heroWatch={heroWatch}
+            heroPhone={heroPhone}
+            heroLogo={heroLogo}
+            title={title}
+            heroWatchAlt={heroWatchAlt}
+            heroPhoneAlt={heroPhoneAlt}
+          />
+        ) : heroVariant === 'devices-and-logo' && heroLaptopLeft && heroPhone ? (
+          <DevicesAndLogoHero
+            heroLaptopLeft={heroLaptopLeft}
+            heroPhone={heroPhone}
+            heroLaptopRight={heroLaptopRight}
+            heroLogo={heroLogo}
+            title={title}
+          />
+        ) : coverImage ? (
+          <DefaultHero coverImage={coverImage} title={title} />
+        ) : null}
       </div>
 
-      {title === 'GearSmart' && (
-        <div className="mx-auto mt-6 w-full max-w-2xl">
-          <Video
-            src="/images/case-studies/gearsmart/case_study_videos/demo-overview.mp4"
-            title="This is GearSmart"
-            caption="Holcomb Valley, Big Bear: trip conditions up top, gear grouped by category, and items checked off as you pack."
-            frame="laptop"
-            autoPlay
-            loop
-            muted
-            lightbox
-            figureClassName="my-0"
-          />
-        </div>
-      )}
+      <h1 className="font-display leading-none text-foreground" style={{ fontSize: 'var(--text-hero-xl)' }}>
+        {title}
+      </h1>
+      <p className="cs-tagline">{tagline}</p>
 
-      {tools?.length > 0 && (
-        <div className="mt-5 flex flex-wrap gap-2">
-          {tools.map((tool) => (
-            <span
-              key={tool}
-              className="rounded-full border border-border bg-card px-3 py-1 font-sans text-xs text-muted-foreground"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
-      )}
+      <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">
+        {/* At a glance */}
+        <div>
+          {bigIdea && (
+            <div className="cs-big-idea">
+              <p className="cs-big-idea-text">{bigIdea}</p>
+            </div>
+          )}
 
-      {tags?.length > 0 && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {tags.map((tag, i) => (
-            <span
-              key={tag}
-              className={`rounded-full px-3 py-1 font-sans text-xs font-medium uppercase tracking-wide text-foreground ${
-                i % 2 === 0 ? 'bg-honey/40' : 'bg-moss/30'
-              }`}
-            >
-              {tag}
-            </span>
-          ))}
+          {(platform || useCases?.length) && (
+            <div className="mt-8 grid gap-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+              {platform && (
+                <div>
+                  <p className="cs-eyebrow">Platform</p>
+                  <p className="cs-glance-text">{platform}</p>
+                </div>
+              )}
+              {useCases?.length ? (
+                <div>
+                  <p className="cs-eyebrow">Use it to</p>
+                  <ul className="cs-use-cases">
+                    {useCases.map((u) => (
+                      <li key={u}>{u}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {links?.length ? (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {links.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`cs-link-btn ${i === 0 ? 'cs-link-btn--primary' : ''}`}
+                >
+                  {l.label}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
-      )}
+
+        {/* Project details: the one place for role, team, tools and skills */}
+        <aside className="cs-facts" aria-label="Project details">
+          <p className="cs-eyebrow">Project details</p>
+          <dl>
+            {projectType && <Fact label="Project">{projectType}</Fact>}
+            {role?.length ? <Fact label="Role">{role.join(' · ')}</Fact> : null}
+            {team?.length ? <Fact label="Team">{team.join(', ')}</Fact> : null}
+            {timeline && <Fact label="Timeline">{timeline}</Fact>}
+            {tools?.length ? <Fact label="Tools">{tools.join(' · ')}</Fact> : null}
+            {tags?.length ? <Fact label="Skills">{tags.join(' · ')}</Fact> : null}
+          </dl>
+        </aside>
+      </div>
     </header>
   )
 }

@@ -190,7 +190,7 @@ Aim for: ~50% Sand, ~28% Forest, ~12% Charcoal, ~7% Rust (for CTA panel moments)
 
 ```css
 :root {
-  --font-hero:  'cooper-black', Georgia, serif;
+  --font-hero:  'cooper-black-std', Georgia, serif;
   --font-mid:   'bookmania', 'Bookman Old Style', Georgia, serif;
   --font-body:  'eurostile', 'Bank Gothic', sans-serif;
 }
@@ -404,7 +404,7 @@ The three opacities (10% / 18% / 32%) create depth. The closest ridge has the mo
 
 **Applied globally to every page on the site, including the homepage.** It lives in the root layout (`app/layout.tsx`) as a fixed-position element behind all content, so every route inherits it automatically — no per-page wiring needed. Future pages added to the site will pick it up without any extra work.
 
-Topo lines float above ghost ridges at the bottom — creates the feeling of "looking out across a valley." Total opacity at the wrapper level: **0.13**. Higher and it competes with content; lower and it disappears.
+Topo lines float above ghost ridges at the bottom — creates the feeling of "looking out across a valley." Total opacity at the wrapper level: **0.08** (lowered from 0.13 in Nov 2026 after peer review: it read too heavy behind case studies). Higher and it competes with content; lower and it disappears.
 
 ```html
 <!-- Inside app/layout.tsx, sibling to {children} -->
@@ -422,7 +422,7 @@ export function TopoWatermark() {
         inset: 0,
         zIndex: -1,
         pointerEvents: 'none',
-        opacity: 0.13,
+        opacity: 0.08,
       }}
     >
       <svg
