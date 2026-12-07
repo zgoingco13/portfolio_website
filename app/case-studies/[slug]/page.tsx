@@ -105,11 +105,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
       <main className="flex-1">
         <article data-slug={slug} className="mdx-content mx-auto w-full px-6 lg:w-3/4 lg:px-0 py-12 md:py-16">
           <Link
-            href="/case-studies"
+            href="/work"
             className="mb-10 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[1.5px] text-muted-foreground transition-colors hover:text-rust"
           >
             <ArrowLeft className="h-4 w-4" />
-            All case studies
+            All work
           </Link>
           {slug === 'ugloo' && <style>{UGLOO_IMAGE_CSS}</style>}
           {slug === 'gearsmart' && <style>{GEARSMART_IMAGE_CSS}</style>}
