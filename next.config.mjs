@@ -7,10 +7,11 @@ const nextConfig = {
     unoptimized: true,
   },
   async redirects() {
-    // Academic Projects and the Case Studies index were removed; send old links to the work page.
-    // Individual case studies (/case-studies/:slug) still live.
+    // Case studies moved from /case-studies/:slug to /work/:slug; old links keep working.
+    // Academic Projects page was removed; send old links to the work page.
     return [
       { source: '/case-studies', destination: '/work', permanent: true },
+      { source: '/case-studies/:slug', destination: '/work/:slug', permanent: true },
       { source: '/academic-projects', destination: '/work', permanent: true },
       { source: '/academic-projects/:path*', destination: '/work', permanent: true },
     ]

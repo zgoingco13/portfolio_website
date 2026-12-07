@@ -31,7 +31,7 @@ export function CaseStudyCard({
 }: CaseStudyCardProps) {
   return (
     <Link
-      href={`/case-studies/${slug}`}
+      href={`/work/${slug}`}
       className={cn(
         "group relative block overflow-hidden rounded-xl border border-border bg-transparent transition-all hover:border-rust/50 hover:shadow-lg",
         featured ? "col-span-full" : ""

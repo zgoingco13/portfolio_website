@@ -19,10 +19,7 @@ const navLinks = [
 function isActive(pathname: string, href: string): boolean {
   if (href === "/") return pathname === "/"
   if (href === "/work") {
-    return (
-      pathname === "/work" ||
-      pathname.startsWith("/case-studies")
-    )
+    return pathname === "/work" || pathname.startsWith("/work/")
   }
   return pathname === href || pathname.startsWith(href)
 }

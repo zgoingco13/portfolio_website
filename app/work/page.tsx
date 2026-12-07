@@ -86,7 +86,7 @@ export default function WorkPage() {
               {studies.map((study) => (
                 <Link
                   key={study.slug}
-                  href={`/case-studies/${study.slug}`}
+                  href={`/work/${study.slug}`}
                   className="group block overflow-hidden rounded-2xl border border-border bg-transparent transition-all hover:border-rust/60 hover:shadow-lg"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden [&[data-hover-playing]>img]:opacity-0">
