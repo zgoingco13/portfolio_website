@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -131,7 +130,6 @@
   --font-sans:    'eurostile', 'Bank Gothic', sans-serif;
   --font-serif:   'bookmania', 'Bookman Old Style', Georgia, serif;
   --font-display: 'cooper-black-std', Georgia, serif;
-  --font-mono:    'Geist Mono', monospace;
 
   /* Tailwind semantic color utilities */
   --color-background:             var(--background);

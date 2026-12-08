@@ -1,17 +1,16 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Instagram, Linkedin, Mail } from "lucide-react"
+import { Linkedin, Mail } from "lucide-react"
 
-// Email goes to the contact page; Instagram (@zgoing.co) is deactivated for now, so its link won't load until it's back.
+// Email goes to the contact page. Instagram (@zgoing.co) is off while the account is deactivated; add it back here when it returns.
 const socialLinks = [
   { href: "https://www.linkedin.com/in/czarinagoingco/", label: "LinkedIn", icon: Linkedin, external: true },
   { href: "/contact", label: "Contact", icon: Mail, external: false },
-  { href: "https://www.instagram.com/zgoing.co/", label: "Instagram (@zgoing.co)", icon: Instagram, external: true },
 ]
 
 /**
  * Forest footer, one row: logo + copyright (center), "currently open to" note with
- * LinkedIn / contact / Instagram icons (right). The note replaced the rust CTA panel +
+ * LinkedIn / contact icons (right). The note replaced the rust CTA panel +
  * Breath Strip; the contact page turns it off (the icons stay).
  */
 export function Footer({ showCta = true }: { showCta?: boolean }) {

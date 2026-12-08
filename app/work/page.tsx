@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer"
 import { getAllCaseStudies } from "@/lib/content"
 import { FootstepTrail } from "@/components/footstep-trail"
 import { HoverVideo } from "@/components/hover-video"
-import { Compass, ArrowRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { Print } from "@/components/footstep-trail"
 
 export const metadata = {
   title: "Work · Czarina Goingco · zgoingco",
@@ -21,14 +22,13 @@ export default function WorkPage() {
       <Navigation />
 
       <main className="flex-1">
-        {/* ── Hero ── */}
         <section className="pb-8 pt-16 md:pt-24">
           <div className="mx-auto w-full px-6 lg:w-3/4 lg:px-0">
             <div
               className="flex items-center"
               style={{ gap: "10px", marginBottom: "14px" }}
             >
-              <Compass size={13} strokeWidth={2} color="var(--color-rust)" />
+              <Print className="block h-[7px] w-4 text-rust" />
               <span className="coordinate">
                 Selected work · case studies
               </span>
@@ -50,9 +50,7 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* ── Case studies ── */}
         <section className="mx-auto w-full px-6 lg:w-3/4 lg:px-0 pb-16 pt-12">
-          {/* Section header */}
           <div className="mb-4 flex items-end gap-4">
             <h2
               className="font-serif font-bold text-foreground"
@@ -132,7 +130,7 @@ export default function WorkPage() {
                     </div>
                     <div className="mt-5 flex items-center gap-1 font-sans text-sm font-medium text-rust">
                       View case study
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4" />
                     </div>
                   </div>
                 </Link>

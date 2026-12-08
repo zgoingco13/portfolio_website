@@ -14,6 +14,8 @@ const nextConfig = {
       { source: '/case-studies/:slug', destination: '/work/:slug', permanent: true },
       { source: '/academic-projects', destination: '/work', permanent: true },
       { source: '/academic-projects/:path*', destination: '/work', permanent: true },
+      // Old resume link points to the current resume.
+      { source: '/files/resume.pdf', destination: '/files/Czarina_Goingco_Resume.pdf', permanent: true },
     ]
   },
 }

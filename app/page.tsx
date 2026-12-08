@@ -6,7 +6,7 @@ import { ThreeRidgeHero } from "@/components/ThreeRidgeHero"
 import { ExploreWorkPanel } from "@/components/explore-work-panel"
 import { ScrollHint } from "@/components/scroll-hint"
 import { getAllCaseStudies } from "@/lib/content"
-import { Compass, Sun } from "lucide-react"
+import { Print } from "@/components/footstep-trail"
 
 export default function HomePage() {
   const allStudies = getAllCaseStudies()
@@ -24,20 +24,15 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      {/* 1. Nav bar */}
       <Navigation />
 
-      {/* 2. Sunset stripe */}
       <SunsetStripe />
 
-      {/* 3. Nature photo carousel */}
       <OutdoorCarousel />
 
-      {/* 4. Sunset stripe */}
       <SunsetStripe />
 
       <main className="flex-1">
-        {/* 5. Hero — three-ridge silhouette anchored to bottom */}
         <section className="relative overflow-hidden">
           <div data-site-margins className="mx-auto flex w-full flex-col items-center gap-6 px-6 pb-36 text-center md:pb-48 lg:w-3/4 lg:px-0">
             {/* Name block fills the rest of the first screen (below the nav, carousel and stripes),
@@ -47,9 +42,9 @@ export default function HomePage() {
               {/* Sizes follow both width (vw) and height (svh) so the block fits short laptop screens too */}
               <div className="flex w-full flex-1 flex-col items-center justify-center pt-4">
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" style={{ marginBottom: "clamp(8px, 2svh, 20px)" }}>
-                  <Compass className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2} color="var(--color-rust)" />
+                  <Print className="block h-[10px] w-[23px] text-rust md:h-3 md:w-7" />
                   <span className="coordinate" style={{ fontSize: "clamp(10px, 1vw, 13px)", letterSpacing: "2.5px" }}>
-                    UX/UI Designer · Los Angeles, CA · 33.844° N · 118.388° W
+                    Los Angeles, CA · 33.844° N · 118.388° W
                   </span>
                 </div>
                 <h1
@@ -62,10 +57,10 @@ export default function HomePage() {
                   className="mx-auto max-w-5xl text-pretty font-serif font-light italic text-muted-foreground text-[clamp(16px,min(2.2vw,2.9svh),28px)] lg:max-w-none lg:text-[clamp(16px,min(1.85vw,2.9svh),28px)]"
                   style={{ lineHeight: 1.4, marginTop: "clamp(10px, 2.6svh, 28px)" }}
                 >
-                  <span className="lg:block lg:whitespace-nowrap">A UX designer and researcher bridging healthcare, outdoor culture, and storytelling</span>{" "}<span className="lg:block lg:whitespace-nowrap">to prepare people with tools to manage their <span className="text-rust">health</span> and their time <span className="text-rust">outdoors</span>.</span>
+                  <span className="lg:block lg:whitespace-nowrap">A <span className="font-bold text-rust">UX designer</span> and <span className="font-bold text-rust">researcher</span> who uses prototyping and storytelling</span>{" "}<span className="lg:block lg:whitespace-nowrap">to prepare people to manage their health and their time outdoors.</span>
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1" style={{ marginTop: "clamp(8px, 2svh, 20px)" }}>
-                  <Sun className="h-5 w-5 md:h-6 md:w-6" strokeWidth={2} color="var(--color-amber)" />
+                  <Print className="block h-[10px] w-[23px] text-amber md:h-3 md:w-7" />
                   <span className="coordinate" style={{ letterSpacing: "2px", fontSize: "clamp(11px, 1.05vw, 15px)" }}>
                     Designing between hikes and climbs · Happiest on trails
                   </span>
@@ -88,7 +83,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* 6. Forest footer (includes the get-in-touch CTA) */}
       <Footer />
     </div>
   )

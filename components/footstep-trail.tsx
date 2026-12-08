@@ -9,9 +9,10 @@ import { cn } from "@/lib/utils"
 type Variant = "below" | "border"
 
 // One print from the footsteps-Z mark, pointing right (toe on the right).
-function Print() {
+// Also used on its own as the small marker before coordinate rows.
+export function Print({ className = "block h-full w-full" }: { className?: string }) {
   return (
-    <svg viewBox="338 44 120 52" className="block h-full w-full fill-current" aria-hidden="true">
+    <svg viewBox="338 44 120 52" className={`${className} fill-current`} aria-hidden="true">
       <path d="M456,73.6c0-25.8-30.8-31.4-58.8-24.6-11.8,2.8-16.2,5.6-20.7,6.7l4.5,35.8c4.5,2.2,10.1,5.6,19,7.8,25.2,5.6,56,0,56-25.8Z" />
       <path d="M368.6,91l-4.5-35.8c-10.1-1.7-23.5,1.7-23.5,17.4s13.4,20.2,28,18.5Z" />
     </svg>

@@ -121,7 +121,7 @@ export function ExploreWorkPanel({ slides }: { slides: ExploreSlide[] }) {
             className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-rust px-6 py-3 font-sans text-xs font-medium uppercase tracking-[2px] md:px-8 md:py-4 md:text-sm text-sand transition-colors group-hover:bg-ember"
           >
             Explore my work
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 md:h-5 md:w-5" />
+            <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
           </Link>
           <div ref={trailRef} className="relative h-3 min-w-0">
             {trailCount > 0 && (

@@ -5,12 +5,13 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { CurrentlyPhoto } from "@/components/CurrentlyPhoto"
 import { JourneyTimeline } from "@/components/JourneyTimeline"
-import { Compass, Clock, Mail, Linkedin, FileText, MapPin } from "lucide-react"
+import { Clock, Mail, Linkedin, FileText, MapPin } from "lucide-react"
+import { Print } from "@/components/footstep-trail"
 
 export const metadata: Metadata = {
   title: "About · Czarina Goingco · zgoingco",
   description:
-    "A UX designer and researcher based in Los Angeles, bridging healthcare, outdoor culture, and storytelling to prepare people with tools to manage their health and their time outdoors.",
+    "A UX designer and researcher based in Los Angeles who uses prototyping and storytelling to prepare people to manage their health and their time outdoors.",
 }
 
 const timeline = [
@@ -55,6 +56,15 @@ const timeline = [
     photoAlt: "On shift at the clinic",
     description:
       "Three years at TMPN Ortho: fitting casts, splinting fractures, and learning how care lands when it's hands-on.",
+  },
+  {
+    year: "2023",
+    dotColor: "var(--color-moss)",
+    eyebrow: "Climbing · LCC + Asian Ascenders",
+    photo: "/images/about/timeline/2023-climbing.jpg",
+    photoAlt: "Ladies Climbing Coalition (top) and Asian Ascenders at Sender One (bottom)",
+    description:
+      "Joined Ladies Climbing Coalition and Asian Ascenders, and finally found people to climb with consistently.",
   },
   {
     year: "2024 – 2025",
@@ -105,7 +115,7 @@ export default function AboutPage() {
             {/* ── LEFT: eyebrow → headline → subhead → bio ── */}
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
-                <Compass size={12} strokeWidth={2} color="var(--color-rust)" />
+                <Print className="block h-[7px] w-4 text-rust" />
                 <span style={{
                   fontFamily: "var(--font-body)",
                   fontSize: "11px",
@@ -138,11 +148,10 @@ export default function AboutPage() {
                 lineHeight: 1.5,
                 marginBottom: "32px",
               }}>
-                A UX designer and researcher based in Los Angeles, bridging
-                healthcare, outdoor culture, and storytelling to prepare people
-                with tools to manage their{" "}
-                <span className="text-rust">health</span> and their time{" "}
-                <span className="text-rust">outdoors</span>.
+                A <span className="font-bold text-rust">UX designer</span> and{" "}
+                <span className="font-bold text-rust">researcher</span> based in Los Angeles
+                who uses prototyping and storytelling to prepare people to manage their
+                health and their time outdoors.
               </p>
 
               <p style={{
@@ -153,9 +162,41 @@ export default function AboutPage() {
                 lineHeight: 1.7,
                 marginBottom: "16px",
               }}>
-                My background as an orthopedic technician shapes how I approach care
-                and accessibility, while my love for trails and climbing shapes how I
-                think about adventure, sustainability, and the gear that supports them.
+                Before studying interaction design, I worked three years as an orthopedic
+                technician. At this job, I saw where patients
+                got stuck every day, including incomprehensible forms and overwhelming
+                instructions. I also watched fellow coworkers and doctors work around
+                overcomplicated electronic health records to document each visit. Seeing
+                this motivated me to make healthcare tools easier to navigate.
+              </p>
+
+              <p style={{
+                fontFamily: "var(--font-mid)",
+                fontWeight: 400,
+                fontSize: "16px",
+                color: "var(--text-primary)",
+                lineHeight: 1.7,
+                marginBottom: "16px",
+              }}>
+                When I started climbing, I struggled to find other women, especially
+                women of color, to climb with consistently and go on outdoor trips. Friends
+                tipped me off to Ladies Climbing Coalition and Asian Ascenders. After being
+                an active member for a while, I became an LCC leader to guide climbers who
+                were once in my shoes.
+              </p>
+
+              <p style={{
+                fontFamily: "var(--font-mid)",
+                fontWeight: 400,
+                fontSize: "16px",
+                color: "var(--text-primary)",
+                lineHeight: 1.7,
+                marginBottom: "16px",
+              }}>
+                In these groups and on the retail floor at REI, I see the same barriers
+                again and again. Beginners aren&apos;t sure how to plan their first outdoor
+                trip, gear is expensive, and many gyms are dominated by people with higher
+                incomes. That&apos;s why I design outdoor tools with first-timers in mind.
               </p>
 
               <p style={{
