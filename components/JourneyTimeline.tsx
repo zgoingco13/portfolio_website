@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { Camera } from 'lucide-react'
+import { Camera } from "@/components/icons"
 import { CurrentlyPhoto } from '@/components/CurrentlyPhoto'
 
 export interface JourneyRow {
@@ -41,9 +41,7 @@ export function JourneyTimeline({ rows }: { rows: JourneyRow[] }) {
 
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
-      {/* ── LEFT: timeline ── */}
       <div style={{ position: 'relative' }}>
-        {/* Dashed vertical trail */}
         <div
           aria-hidden="true"
           style={{
@@ -84,7 +82,6 @@ export function JourneyTimeline({ rows }: { rows: JourneyRow[] }) {
                 cursor: interactive ? 'default' : undefined,
               }}
             >
-              {/* Dot */}
               <div
                 className={`transition-transform duration-200 ease-out ${isActive ? 'lg:scale-[1.45]' : ''}`}
                 style={{
@@ -100,7 +97,6 @@ export function JourneyTimeline({ rows }: { rows: JourneyRow[] }) {
                 }}
               />
 
-              {/* Content */}
               <div className={`transition-opacity duration-200 ${isActive ? '' : 'lg:opacity-55'}`}>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
                   <span
@@ -151,7 +147,7 @@ export function JourneyTimeline({ rows }: { rows: JourneyRow[] }) {
         })}
       </div>
 
-      {/* ── RIGHT: photo panel, same height as the timeline (desktop only) ── */}
+      {/* Photo panel: same height as the timeline (desktop only) */}
       <div className="hidden lg:flex" style={{ flexDirection: 'column' }}>
         <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           <div

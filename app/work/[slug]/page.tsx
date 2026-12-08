@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer'
 import { getCaseStudy, getAllCaseStudies } from '@/lib/content'
 import { getMdxComponents } from '@/components/mdx'
 import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from "@/components/icons"
 import { CaseStudyToc } from '@/components/CaseStudyToc'
 
 // Hover effect for images on the UGLOO case study: a spinning border in UGLOO's brand colors.

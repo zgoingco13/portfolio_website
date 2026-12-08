@@ -1,6 +1,6 @@
 import type React from 'react'
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from "@/components/icons"
 import type { CaseStudyFrontmatter } from '@/lib/content'
 
 type CSSVars = React.CSSProperties & Record<`--${string}`, string>
@@ -230,7 +230,6 @@ export function CaseStudyHeader({ frontmatter }: { frontmatter: CaseStudyFrontma
       <p className="cs-tagline">{tagline}</p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">
-        {/* At a glance */}
         <div>
           {bigIdea && (
             <div className="cs-big-idea">

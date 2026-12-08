@@ -5,7 +5,7 @@ import { Footer } from "@/components/footer"
 import { getAllCaseStudies } from "@/lib/content"
 import { FootstepTrail } from "@/components/footstep-trail"
 import { HoverVideo } from "@/components/hover-video"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "@/components/icons"
 import { Print } from "@/components/footstep-trail"
 
 export const metadata = {
@@ -45,7 +45,7 @@ export default function WorkPage() {
               style={{ fontSize: "var(--text-subhead)" }}
             >
               Projects across wellness, neurodiversity, healthcare, and outdoor
-              culture: research, prototyping, and validation from start to finish.
+              culture, each taken from research to tested prototypes.
             </p>
           </div>
         </section>
@@ -71,8 +71,8 @@ export default function WorkPage() {
             className="mb-8 font-serif font-light italic text-muted-foreground"
             style={{ fontSize: "14px" }}
           >
-            Answering initial questions through in-depth projects with full
-            research, prototyping, and validation.
+            Each one shows the process behind the final design, from the first
+            research to the prototype.
           </p>
 
           {studies.length === 0 ? (

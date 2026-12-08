@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Linkedin, Mail } from "lucide-react"
+import { Linkedin, Mail } from "@/components/icons"
 
 // Email goes to the contact page. Instagram (@zgoing.co) is off while the account is deactivated; add it back here when it returns.
 const socialLinks = [
@@ -20,7 +20,6 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
         {/* Left — kept empty so the logo sits in the true center */}
         <div className="hidden md:block" aria-hidden="true" />
 
-        {/* Center — logo with copyright underneath */}
         <div className="flex flex-col items-center gap-3">
           <Link href="/" className="transition-opacity hover:opacity-75">
             <Image src="/logo/logo-nav-cream.svg" alt="Z Goingco" width={131} height={48} />
@@ -30,7 +29,6 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
           </p>
         </div>
 
-        {/* Right — currently open to, with the social icons underneath */}
         <div className="flex flex-col items-center text-center md:items-end md:text-right">
           {showCta && (
             <>

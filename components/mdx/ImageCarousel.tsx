@@ -2,7 +2,7 @@
 
 import { Children, isValidElement, useCallback, useEffect, useState, type ReactNode } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from "@/components/icons"
 import { LaptopFrame } from './LaptopFrame'
 
 interface CarouselSlideProps {

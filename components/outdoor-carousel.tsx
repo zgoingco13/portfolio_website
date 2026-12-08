@@ -2,7 +2,7 @@
 
 import { useEffect, useCallback, useRef, useState } from "react"
 import Image from "next/image"
-import { X } from "lucide-react"
+import { X } from "@/components/icons"
 
 interface Photo {
   src: string
@@ -175,10 +175,12 @@ export function OutdoorCarousel() {
         onMouseEnter={() => (hoverRef.current = true)}
         onMouseLeave={() => (hoverRef.current = false)}
       >
-        {/* Drifting strip — 4 visible (2 on phones), 5:4 photos, 2px gaps. Click a photo to open it. */}
+        {/* Drifting strip — 4 visible (2 on phones), 5:4 photos, 2px gaps. Click a photo to open it.
+            It waits for the shuffle to fade in; without JavaScript, the noscript style shows it right away. */}
+        <noscript dangerouslySetInnerHTML={{ __html: "<style>.outdoor-track{opacity:1!important}</style>" }} />
         <div
           ref={trackRef}
-          className={`flex will-change-transform transition-opacity duration-500 ${shuffled ? "opacity-100" : "opacity-0"}`}
+          className={`outdoor-track flex will-change-transform transition-opacity duration-500 ${shuffled ? "opacity-100" : "opacity-0"}`}
           style={{ gap: `${GAP}px` }}
         >
           {strip.map((photo, i) => {

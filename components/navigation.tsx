@@ -5,7 +5,7 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
-import { Menu, X } from "lucide-react"
+import { Menu, X } from "@/components/icons"
 
 const RESUME_HREF = "/files/Czarina_Goingco_Resume.pdf"
 
@@ -41,7 +41,6 @@ export function Navigation() {
           />
         </Link>
 
-        {/* Desktop */}
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => {
             const active = isActive(pathname, link.href)
@@ -71,7 +70,6 @@ export function Navigation() {
           </li>
         </ul>
 
-        {/* Mobile toggle */}
         <button
           className="text-foreground md:hidden"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -85,7 +83,6 @@ export function Navigation() {
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {mobileMenuOpen && (
         <div className="border-b border-border bg-background px-6 pb-6 md:hidden">
           <ul className="flex flex-col gap-4">

@@ -5,7 +5,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { CurrentlyPhoto } from "@/components/CurrentlyPhoto"
 import { JourneyTimeline } from "@/components/JourneyTimeline"
-import { Clock, Mail, Linkedin, FileText, MapPin } from "lucide-react"
+import { Clock, Mail, Linkedin, FileText, MapPin } from "@/components/icons"
 import { Print } from "@/components/footstep-trail"
 
 export const metadata: Metadata = {
@@ -102,7 +102,6 @@ export default function AboutPage() {
 
       <main className="flex-1">
 
-        {/* ────────── SECTION 1–3: HERO + PHOTO + CURRENTLY (two-column on desktop) ────────── */}
         <section
           className="mx-auto w-full px-6 lg:w-3/4 lg:px-0"
           style={{
@@ -112,7 +111,6 @@ export default function AboutPage() {
         >
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-12 md:items-start">
 
-            {/* ── LEFT: eyebrow → headline → subhead → bio ── */}
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
                 <Print className="block h-[7px] w-4 text-rust" />
@@ -206,15 +204,13 @@ export default function AboutPage() {
                 color: "var(--text-primary)",
                 lineHeight: 1.7,
               }}>
-                My work spans wellness apps, outdoor tools, and emotional design,
-                all built to foster connection through shared experience.
+                I pay attention to the barriers people face and design to remove them,
+                so tools and opportunities are accessible to those who are often left out.
               </p>
 
             </div>
 
-            {/* ── RIGHT (row 1): photo + caption ── */}
 
-              {/* Photo */}
               <div>
                 <div style={{
                   width: "100%",
@@ -247,7 +243,6 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* ── LEFT (row 2): Reach out, top-aligned with Currently ── */}
               <div>
               <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "20px" }}>
                 <span style={{
@@ -327,7 +322,6 @@ export default function AboutPage() {
               </div>
               </div>
 
-              {/* ── RIGHT (row 2): Currently ── */}
               <div>
           <div style={{ display: "flex", alignItems: "center", gap: "14px", marginBottom: "20px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -377,11 +371,10 @@ export default function AboutPage() {
               </span>
             </div>
           </div>
-              </div> {/* close Currently wrapper */}
-          </div>     {/* close grid */}
+              </div>
+          </div>
         </section>
 
-        {/* ────────── SECTION 4: TIMELINE ────────── */}
         <section
           className="mx-auto w-full px-6 lg:w-3/4 lg:px-0"
           style={{
@@ -411,7 +404,6 @@ export default function AboutPage() {
           <JourneyTimeline rows={timeline} />
         </section>
 
-        {/* ────────── SECTION 5: CATHEDRAL PHOTO ────────── */}
         <section
           className="mx-auto w-full px-6 lg:w-3/4 lg:px-0"
           style={{

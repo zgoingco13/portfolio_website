@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState, type ReactNode } from 'react'
-import { Camera } from 'lucide-react'
+import { Camera } from "@/components/icons"
 
 interface CurrentlyPhotoProps {
   /** Photo shown in the pop-up. If omitted, the text renders as plain text. */

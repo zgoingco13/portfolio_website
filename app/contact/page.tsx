@@ -4,7 +4,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { CoordinateRow } from "@/components/CoordinateRow"
 import { useState } from "react"
-import { Mail, Linkedin } from "lucide-react"
+import { Mail, Linkedin } from "@/components/icons"
 import Link from "next/link"
 
 export default function ContactPage() {
@@ -61,7 +61,6 @@ export default function ContactPage() {
         <section>
           <div className="mx-auto w-full px-6 lg:w-3/4 lg:px-0 py-16 md:py-24">
             <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-              {/* Left — info */}
               <div>
                 <CoordinateRow text="Send a signal" />
                 <h1
@@ -103,7 +102,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Right — form */}
               <div className="rounded-2xl border border-border bg-card p-8 md:p-10">
                 {isSubmitted ? (
                   <div className="flex h-full flex-col items-center justify-center text-center">
