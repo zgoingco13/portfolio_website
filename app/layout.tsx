@@ -7,8 +7,17 @@ import "./case-study.css"
 export const metadata: Metadata = {
   title: "Czarina 'Z' Goingco | UX Designer",
   description:
-    "UX/UI designer based in Los Angeles. Healthcare, outdoor culture, human-centered work.",
-  // TODO: add openGraph.images once an OG image is created at public/og-image.jpg
+    "A UX designer and researcher in Los Angeles who uses prototyping and storytelling to prepare people to manage their health and their time outdoors.",
+  // Share previews use app/opengraph-image.jpg and app/twitter-image.jpg automatically.
+  metadataBase: new URL("https://www.zgoingco.design"),
+  openGraph: {
+    type: "website",
+    siteName: "Czarina 'Z' Goingco",
+    title: "Czarina 'Z' Goingco | UX Designer",
+    description: "A UX designer and researcher in Los Angeles who uses prototyping and storytelling to prepare people to manage their health and their time outdoors.",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({
